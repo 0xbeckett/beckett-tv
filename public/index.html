@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>beckett.tv</title>
+  <meta name="description" content="Self-hosted drops from beckett — faceless dev-history explainers." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Open Graph / social embeds for the Discord drop -->
+  <meta property="og:type" content="video.other" />
+  <meta property="og:site_name" content="beckett.tv" />
+  <meta property="og:title" content="beckett.tv" />
+  <meta property="og:description" content="Self-hosted drops from beckett." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230a0a0a'/><text y='72' x='50' font-size='60' text-anchor='middle' fill='%2333ff66' font-family='monospace'>&#9654;</text></svg>" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="masthead">
+      <a class="brand" href="/">
+        <span class="brand-mark">&#9654;</span>
+        <span class="brand-name">beckett<span class="brand-tld">.tv</span></span>
+      </a>
+      <span class="on-air" data-role="badge">● ON AIR</span>
+    </header>
+
+    <section class="screen">
+      <div class="bezel">
+        <video
+          id="player"
+          controls
+          preload="metadata"
+          playsinline
+          poster="/video.mp4"
+        >
+          <source id="source" src="/video.mp4" type="video/mp4" />
+          Your browser can't play this video. Try a modern browser, or
+          <a id="fallback-link" href="/video.mp4">download it directly</a>.
+        </video>
+      </div>
+    </section>
+
+    <section class="meta">
+      <h1 id="title" class="title">The $370 Million Bug</h1>
+      <p id="runtime" class="runtime" data-role="runtime"></p>
+      <p id="description" class="description">
+        A faceless dev-history explainer on one of software's most expensive
+        mistakes. AI voiceover, burned captions, ken-burns motion.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <span class="foot-left">beckett.tv // self-hosted broadcast</span>
+      <a class="foot-right" href="https://0xbeckett.me">0xbeckett.me</a>
+    </footer>
+  </main>
+
+  <script src="/player.js"></script>
+</body>
+</html>

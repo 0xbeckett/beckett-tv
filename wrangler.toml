@@ -1,0 +1,23 @@
+# beckett.tv — Cloudflare Worker serving static assets at tv.0xbeckett.me
+#
+# This is an assets-only Worker (no server code). Everything in ./public is
+# served from Cloudflare's edge. `single-page-application` not-found handling
+# lets path-based routes like /the-370-million-bug fall through to index.html,
+# where player.js resolves the slug. Permanent edge hosting — NOT a tunnel.
+#
+# Deploy:  wrangler deploy   (see README.md)
+
+name = "beckett-tv"
+compatibility_date = "2025-06-01"
+
+# Bind the custom subdomain. Requires 0xbeckett.me to be an active zone on the
+# same Cloudflare account; wrangler provisions the route + DNS on deploy.
+# (Declared before [assets] so TOML scopes it to the top level, not to assets.)
+routes = [
+  { pattern = "tv.0xbeckett.me", custom_domain = true }
+]
+
+[assets]
+directory = "./public"
+# Serve index.html for unknown paths so /<slug> routes work client-side.
+not_found_handling = "single-page-application"

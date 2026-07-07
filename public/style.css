@@ -1,0 +1,182 @@
+/* beckett.tv — dark retro-tv / terminal aesthetic. No framework, no build. */
+
+:root {
+  --bg:        #070707;
+  --bg-panel:  #0e0e0e;
+  --ink:       #e7e7e7;
+  --ink-dim:   #8a8a8a;
+  --phosphor:  #33ff66;   /* terminal green */
+  --amber:     #ffb454;
+  --line:      #1c1c1c;
+  --glow:      0 0 8px rgba(51, 255, 102, 0.55);
+  --mono: "SFMono-Regular", ui-monospace, "Cascadia Code", "Menlo",
+          "Consolas", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+}
+
+body {
+  /* subtle vignette + faint crt tint */
+  background:
+    radial-gradient(120% 100% at 50% 0%, #101010 0%, #070707 60%, #030303 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Full-screen scanline overlay for CRT feel (non-interactive). */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 3px
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scanlines { animation: flicker 6s infinite steps(60); }
+}
+@keyframes flicker {
+  0%, 96%, 100% { opacity: 0.5; }
+  97%          { opacity: 0.38; }
+  98%          { opacity: 0.55; }
+}
+
+.wrap {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 3vw, 1.75rem);
+}
+
+/* ---- masthead ---- */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.9rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.brand-mark {
+  color: var(--phosphor);
+  text-shadow: var(--glow);
+  font-size: 1.1rem;
+}
+.brand-name { font-size: 1.15rem; font-weight: 700; }
+.brand-tld { color: var(--phosphor); text-shadow: var(--glow); }
+
+.on-air {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--amber);
+  border: 1px solid rgba(255, 180, 84, 0.35);
+  border-radius: 3px;
+  padding: 0.25rem 0.5rem;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .on-air { animation: pulse 2.4s ease-in-out infinite; }
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* ---- the screen ---- */
+.screen { width: 100%; }
+.bezel {
+  position: relative;
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    inset 0 0 60px rgba(51, 255, 102, 0.04),
+    0 20px 60px rgba(0, 0, 0, 0.6);
+}
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 4px;
+}
+
+/* ---- meta ---- */
+.meta { display: flex; flex-direction: column; gap: 0.5rem; }
+.title {
+  margin: 0;
+  font-size: clamp(1.35rem, 4.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.title::before {
+  content: "> ";
+  color: var(--phosphor);
+  text-shadow: var(--glow);
+}
+.runtime {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+}
+.description {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+/* ---- footer ---- */
+.footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-dim);
+}
+.footer a { color: var(--phosphor); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+@media (max-width: 480px) {
+  .brand-name { font-size: 1rem; }
+  .on-air { font-size: 0.62rem; letter-spacing: 0.12em; }
+}
